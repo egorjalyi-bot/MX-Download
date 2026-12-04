@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MX — мессенджер</title>
+<style>
+:root{--bg:#000;--tx:#fff;--mut:#8a8a8f;--card:#121214;--line:#232326;--acc:#2688eb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--tx:#0b0b0c;--mut:#6b7280;--card:#f3f4f6;--line:#e5e7eb}}
+:root[data-theme="light"]{--bg:#fff;--tx:#0b0b0c;--mut:#6b7280;--card:#f3f4f6;--line:#e5e7eb}
+:root[data-theme="dark"]{--bg:#000;--tx:#fff;--mut:#8a8a8f;--card:#121214;--line:#232326}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:900;font-size:24px;letter-spacing:.04em}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;transition:color .2s}
+nav a:hover{color:var(--tx)}
+.hero{text-align:center;padding:72px 0 40px}
+.hero h1{margin:0;font-size:clamp(72px,20vw,168px);font-weight:900;letter-spacing:.04em;line-height:1}
+.hero p{color:var(--mut);font-size:19px;max-width:520px;margin:18px auto 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.b{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:15px 26px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff;transition:transform .15s,opacity .2s}
+.b:hover{opacity:.9}
+.b:active{transform:scale(.97)}
+.b.s{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:24px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.c h3{margin:0 0 6px;font-size:20px}
+.c p{margin:0 0 16px;color:var(--mut);font-size:15px}
+.c .b{display:block}
+h2{font-size:28px;margin:36px 0 6px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 40px}
+.f div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.f b{display:block;margin-bottom:4px}
+.f span{color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:22px 0;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#m{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:20px;z-index:5}
+#m.on{display:grid;animation:fade .2s}
+#m .p{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px;max-width:440px;width:100%;animation:up .3s}
+#m h3{margin:0 0 10px;font-size:22px}
+#m ol{padding-left:20px;color:var(--mut)}
+#m li{margin:6px 0}
+#m .btns{margin-top:18px;justify-content:stretch}
+#m .btns .b{flex:1}
+.r{animation:up .6s backwards}
+.r2{animation-delay:.1s}
+.r3{animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo">MX</div><nav><a href="#dl">Скачать</a><a href="#f">Возможности</a></nav></header>
+<section class="hero">
+<h1 class="r">MX</h1>
+<p class="r r2">Простой мессенджер: чаты, избранное, два аккаунта и тёмная тема. Теперь и на компьютере.</p>
+<div class="btns r r3"><a class="b" id="h1" href="#dl">Скачать</a><a class="b s" href="#" data-k="web">Открыть в браузере</a></div>
+</section>
+<section id="dl" class="cards">
+<div class="c"><h3>MX на ПК</h3><p>Windows, macOS и Linux. Отдельное окно и значок на рабочем столе.</p><a class="b" href="#" data-k="pc">Скачать на ПК</a></div>
+<div class="c"><h3>MX на Android</h3><p>Установка на главный экран телефона.</p><a class="b" href="#" data-k="android">Скачать на Android</a></div>
+<div class="c"><h3>MX в браузере</h3><p>Без установки: откройте и пользуйтесь.</p><a class="b s" href="#" data-k="web">Открыть MX</a></div>
+</section>
+<h2 id="f">Возможности</h2>
+<div class="f">
+<div><b>Чаты</b><span>Личные сообщения в реальном времени.</span></div>
+<div><b>Избранное</b><span>Заметки для себя, видны только вам.</span></div>
+<div><b>Два аккаунта</b><span>Переключайтесь без выхода.</span></div>
+<div><b>Тёмная тема</b><span>Чёрный фон и светлая тема на выбор.</span></div>
+<div><b>Свой язык</b><span>Интерфейс подстраивается под устройство.</span></div>
+<div><b>Обновления</b><span>Приложение само скажет, что нового.</span></div>
+</div>
+<footer><span>MX · версия 1.4.0</span><span>Сделано для друзей</span></footer>
+</div>
+<div id="m"><div class="p"><h3 id="mt"></h3><ol id="ml"></ol><div class="btns"><a class="b" href="#" data-k="web">Открыть MX</a><a class="b s" href="#" id="mc">Понятно</a></div></div></div>
+<script>
+var LINKS={pc:"",android:"",web:"https://claude.ai/artifact/CmEBDPna7J8bkvQ5TsJ1oq"};
+var T={
+ pc:["MX на ПК",["Откройте MX в Chrome или Edge.","Нажмите значок установки в адресной строке или меню ⋮ → «Установить MX».","MX откроется отдельным окном, а значок появится на рабочем столе."]],
+ android:["MX на Android",["Откройте MX в Chrome.","Меню ⋮ → «Добавить на главный экран» или «Установить приложение».","Запускайте MX с главного экрана, как обычное приложение."]]
+};
+function $(s){return document.querySelector(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+document.querySelectorAll("[data-k]").forEach(function(a){
+  var k=a.getAttribute("data-k"),u=LINKS[k];
+  if(u){a.href=u;a.target="_blank";a.rel="noopener";if(k!=="web")a.setAttribute("download","")}
+  else a.onclick=function(e){e.preventDefault();var d=T[k];$("#mt").textContent=d[0];$("#ml").innerHTML=d[1].map(function(x){return"<li>"+esc(x)+"</li>"}).join("");$("#m").classList.add("on")};
+});
+$("#mc").onclick=function(e){e.preventDefault();$("#m").classList.remove("on")};
+$("#m").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#m").classList.remove("on")});
+</script>
+</body>
+</html>
